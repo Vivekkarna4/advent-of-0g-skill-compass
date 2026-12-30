@@ -1,4 +1,4 @@
-// Door VI: one function tool and the loop that runs it.
+// Door VI: gift list and Cyber Skill Quest.
 // Usage: npm run tool   (or npm run tool -- "Add a scarf for my sister to the gift list.")
 // Write your own tool: add it to `tools` and to `runTool` below.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -7,10 +7,26 @@ import { stdin, stdout } from "node:process";
 import type OpenAI from "openai";
 import { MODEL, createClient, loadConfig, systemMessage } from "./lib/client.js";
 import { GIFTS_PATH, logTurn } from "./lib/log.js";
+import { difficulties, getChallenge, topics } from "./lib/challenges.js";
 
 type Gift = { person: string; gift: string; added: string };
 
 const tools: OpenAI.ChatCompletionTool[] = [
+  {
+    type: "function",
+    function: {
+      name: "get_daily_security_challenge",
+      description: "Get a defensive Cyber Skill Quest exercise for a topic and difficulty.",
+      parameters: {
+        type: "object",
+        properties: {
+          topic: { type: "string", enum: topics },
+          difficulty: { type: "string", enum: difficulties },
+        },
+        required: ["topic", "difficulty"],
+      },
+    },
+  },
   {
     type: "function",
     function: {
@@ -33,6 +49,7 @@ function readGifts(): Gift[] {
 }
 
 function runTool(name: string, rawArgs: string): string {
+  if (name === "get_daily_security_challenge") return JSON.stringify(getChallenge(rawArgs));
   if (name === "add_to_gift_list") {
     const args = JSON.parse(rawArgs || "{}") as Partial<Gift>;
     if (!args.person || !args.gift) return JSON.stringify({ ok: false, error: "person and gift are required" });
@@ -48,7 +65,8 @@ function runTool(name: string, rawArgs: string): string {
 const config = loadConfig();
 const client = createClient(config);
 const messages: OpenAI.ChatCompletionMessageParam[] = [
-  { role: "system", content: `${systemMessage(config)} You can keep a gift list with the add_to_gift_list tool.` },
+  { role: "system", content: `${systemMessage(config)} You can keep a gift list with the add_to_gift_list tool.
+For Cyber Skill Quest, ask for any missing topic or difficulty, then use get_daily_security_challenge and present all returned challenge fields.` },
 ];
 
 async function turn(text: string): Promise<void> {
@@ -80,8 +98,9 @@ const once = process.argv.slice(2).join(" ").trim();
 if (once) {
   await turn(once);
 } else {
-  console.log(`Ask ${config.name} to add something to your gift list. Type /exit to stop.`);
-  console.log(`Try: Add a scarf for my sister to the gift list.\n`);
+  console.log(`Ask ${config.name} to add a gift for someone or get a daily Cyber Skill Quest challenge. Type /exit to stop.`);
+  console.log("Gift list: Add a scarf for my sister to the gift list.");
+  console.log(`Cyber Skill Quest: Give me a Beginner Linux challenge.\nTopics: ${topics.join(", ")}\nDifficulty: ${difficulties.join(", ")}\n`);
   const rl = createInterface({ input: stdin, output: stdout });
   while (true) {
     let text: string;

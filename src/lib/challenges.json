@@ -1,0 +1,152 @@
+[
+  {
+    "id": "CSQ-01",
+    "topic": "Cybersecurity",
+    "difficulty": "Beginner",
+    "title": "Spot phishing clues",
+    "objective": "Recognize impersonation",
+    "practicalExercise": "Compare a mock payroll email from pay.example with one from payroll.example requesting urgent sign-in. List warning signs and a separate verification channel.",
+    "duration": "10 minutes",
+    "expectedOutcome": "A report with two clues and a safe verification step."
+  },
+  {
+    "id": "CSQ-02",
+    "topic": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "title": "Review account access",
+    "objective": "Apply least privilege",
+    "practicalExercise": "Sketch a finance folder shared with staff, contractors and auditors. Assign read or edit rights and justify each grant.",
+    "duration": "20 minutes",
+    "expectedOutcome": "An access matrix with unnecessary grants removed."
+  },
+  {
+    "id": "CSQ-03",
+    "topic": "Cybersecurity",
+    "difficulty": "Advanced",
+    "title": "Rehearse incident response",
+    "objective": "Coordinate a response to a lost laptop",
+    "practicalExercise": "Run a tabletop exercise for an encrypted device reported missing. Assign owners for session revocation, evidence preservation and notification.",
+    "duration": "30 minutes",
+    "expectedOutcome": "A timed response plan with escalation criteria."
+  },
+  {
+    "id": "CSQ-04",
+    "topic": "Networking",
+    "difficulty": "Beginner",
+    "title": "Map a home network",
+    "objective": "Understand network boundaries",
+    "practicalExercise": "Draw a fictional router, laptop, printer and guest phone. Mark which devices should communicate.",
+    "duration": "10 minutes",
+    "expectedOutcome": "A labeled diagram separating guests from private devices."
+  },
+  {
+    "id": "CSQ-05",
+    "topic": "Networking",
+    "difficulty": "Intermediate",
+    "title": "Design guest isolation",
+    "objective": "Limit guest access",
+    "practicalExercise": "Write a paper firewall policy allowing guest DNS and web access while blocking private subnets. Predict four example decisions.",
+    "duration": "20 minutes",
+    "expectedOutcome": "A rule list and four allow or deny predictions."
+  },
+  {
+    "id": "CSQ-06",
+    "topic": "Networking",
+    "difficulty": "Advanced",
+    "title": "Plan resilient DNS",
+    "objective": "Maintain name resolution during outages",
+    "practicalExercise": "Diagram two internal resolvers and simulate losing each on paper. Document cache expiry, monitoring and recovery checks.",
+    "duration": "30 minutes",
+    "expectedOutcome": "A failover checklist with measurable recovery criteria."
+  },
+  {
+    "id": "CSQ-07",
+    "topic": "Linux",
+    "difficulty": "Beginner",
+    "title": "Read file permissions",
+    "objective": "Interpret Linux access modes",
+    "practicalExercise": "Compare -rw-r----- and -rw------- for a sample journal. Record what owner, group and others can do.",
+    "duration": "10 minutes",
+    "expectedOutcome": "A permissions table identifying the more private mode."
+  },
+  {
+    "id": "CSQ-08",
+    "topic": "Linux",
+    "difficulty": "Intermediate",
+    "title": "Review service logs",
+    "objective": "Identify service reliability issues",
+    "practicalExercise": "Build a timeline from fictional log entries at 09:00 startup, 09:02 disk full and 09:03 write failure. Suggest a confirming metric.",
+    "duration": "20 minutes",
+    "expectedOutcome": "An incident timeline and a disk usage alert."
+  },
+  {
+    "id": "CSQ-09",
+    "topic": "Linux",
+    "difficulty": "Advanced",
+    "title": "Plan service confinement",
+    "objective": "Reduce service privileges",
+    "practicalExercise": "Draft a systemd policy for a report generator that reads /srv/input and writes /srv/output. Include a dedicated user, filesystem restrictions and rollback checks.",
+    "duration": "30 minutes",
+    "expectedOutcome": "A hardening plan with positive and negative access tests."
+  },
+  {
+    "id": "CSQ-10",
+    "topic": "Cloud",
+    "difficulty": "Beginner",
+    "title": "Classify cloud files",
+    "objective": "Choose safe sharing settings",
+    "practicalExercise": "Label a brochure, staff roster and backup as public, internal or restricted. Choose an audience for each.",
+    "duration": "10 minutes",
+    "expectedOutcome": "Three sharing decisions with reasons."
+  },
+  {
+    "id": "CSQ-11",
+    "topic": "Cloud",
+    "difficulty": "Intermediate",
+    "title": "Scope a backup role",
+    "objective": "Minimize cloud permissions",
+    "practicalExercise": "Draft a policy in plain language for a job that creates backups in one bucket. Identify actions to deny and explain why.",
+    "duration": "20 minutes",
+    "expectedOutcome": "A scoped role with explicit restore and deletion boundaries."
+  },
+  {
+    "id": "CSQ-12",
+    "topic": "Cloud",
+    "difficulty": "Advanced",
+    "title": "Rehearse disaster recovery",
+    "objective": "Verify backup readiness",
+    "practicalExercise": "Plan a simulated regional outage with hourly backups and a four-hour recovery target. Include dependencies, integrity checks and a fallback.",
+    "duration": "30 minutes",
+    "expectedOutcome": "A recovery timeline with data loss estimates and acceptance checks."
+  },
+  {
+    "id": "CSQ-13",
+    "topic": "Web3",
+    "difficulty": "Beginner",
+    "title": "Protect wallet recovery words",
+    "objective": "Recognize secret requests",
+    "practicalExercise": "Classify mock support requests for a public address, recovery phrase and transaction ID. Use placeholders only and draft a safe reply.",
+    "duration": "10 minutes",
+    "expectedOutcome": "A reply that protects secrets and considers privacy."
+  },
+  {
+    "id": "CSQ-14",
+    "topic": "Web3",
+    "difficulty": "Intermediate",
+    "title": "Review token allowances",
+    "objective": "Understand spending limits",
+    "practicalExercise": "Compare fictional approvals for 10 tokens and unlimited tokens against a one-time purchase of 10. Record scope, spender and review date.",
+    "duration": "20 minutes",
+    "expectedOutcome": "A justified allowance choice and review checklist."
+  },
+  {
+    "id": "CSQ-15",
+    "topic": "Web3",
+    "difficulty": "Advanced",
+    "title": "Design multisig recovery",
+    "objective": "Balance key loss and approval risk",
+    "practicalExercise": "Model a fictional three-of-five treasury. Simulate two unavailable signers and then three. Document approval continuity and recovery safeguards.",
+    "duration": "30 minutes",
+    "expectedOutcome": "A quorum table and a recovery procedure with independent checks."
+  }
+]
